@@ -1,9 +1,17 @@
+local todo_float = require("todo")
+todo_float.setup({
+	target_file = "~/notes/todo.md"
+})
+
+--local neochan = require("neochan")
+--neochan.setup()
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
 vim.opt.smartindent = true
 vim.opt.wrap = false
-vim.opt.tabstop = 4
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
 vim.opt.swapfile = false
 vim.opt.termguicolors = true
 vim.opt.mouse = ""
@@ -14,19 +22,18 @@ vim.opt.winborder = "rounded"
 vim.keymap.set('n', '<leader>o', ':update<CR> :source<CR>')
 vim.keymap.set('n', '<leader>q', ':quit<CR>')
 
-vim.keymap.set({'n', 'v', 'x'}, '<leader>y', '"+y<CR>')
-vim.keymap.set({'n', 'v', 'x'}, '<leader>d', '"+d<CR>')
+vim.keymap.set({ 'n', 'v', 'x' }, '<leader>y', '"+y<CR>')
+vim.keymap.set({ 'n', 'v', 'x' }, '<leader>d', '"+d<CR>')
 
--- add-ons
 vim.pack.add({
-		{src = "https://github.com/vague2k/vague.nvim"},
-		{src = "https://github.com/stevearc/oil.nvim"},
-		{src = "https://github.com/echasnovski/mini.pick"},
-		{src = "https://github.com/neovim/nvim-lspconfig"},
-		{src = "https://github.com/mason-org/mason.nvim"},
-		{src = "https://github.com/nvim-treesitter/nvim-treesitter"},
-		{src = "https://github.com/nvim-lua/plenary.nvim"},
-		{src = "https://github.com/nvim-telescope/telescope.nvim"}
+	{ src = "https://github.com/vague2k/vague.nvim" },
+	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = "https://github.com/echasnovski/mini.pick" },
+	{ src = "https://github.com/neovim/nvim-lspconfig" },
+	{ src = "https://github.com/mason-org/mason.nvim" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+	{ src = "https://github.com/nvim-lua/plenary.nvim" },
+	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 })
 
 require "mini.pick".setup()
@@ -37,13 +44,32 @@ require "nvim-treesitter".setup()
 vim.keymap.set('n', '<leader><space>', ":Telescope find_files<CR>")
 vim.keymap.set('n', '<leader>h', ":Pick help<CR>")
 vim.keymap.set('n', '<leader>e', ":Oil<CR>")
+vim.keymap.set('n', '<leader>c', ":e ~/.config/nvim/init.lua<CR>")
 
 -- tabs
-vim.keymap.set('n', '<leader>n', ":tabnew<CR>")
+vim.keymap.set('n', '<leader>t', ":tabnew<CR>")
 vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
-vim.lsp.enable({lua_ls})
+-- lsp
+vim.api.nvim_create_autocmd('LspAttach', {
+	group = vim.api.nvim_create_augroup('my.lsp', {}),
+	callback = function(args)
+		local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+		if client:supports_method('textDocument/completion') then
+			-- Optional: trigger autocompletion on EVERY keypress. May be slow!
+			local chars = {}; for i = 32, 126 do table.insert(chars, string.char(i)) end
+			client.server_capabilities.completionProvider.triggerCharacters = chars
+			vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+		end
+	end,
+})
+vim.lsp.enable({
+	"lua_ls",
+	"pyright",
+})
+vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
 
+-- theme
 vim.cmd("colorscheme vague")
 vim.cmd(":hi statusline guibg=NONE")
