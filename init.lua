@@ -1,10 +1,3 @@
-local todo_float = require("todo")
-todo_float.setup({
-	target_file = "~/notes/todo.md"
-})
-
---local neochan = require("neochan")
---neochan.setup()
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
@@ -34,6 +27,7 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
+	{ src = "https://github.com/chomosuke/typst-preview.nvim" },
 })
 
 require "mini.pick".setup()
@@ -50,6 +44,8 @@ vim.keymap.set('n', '<leader>c', ":e ~/.config/nvim/init.lua<CR>")
 vim.keymap.set('n', '<leader>t', ":tabnew<CR>")
 vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
+-- typst 
+vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
 -- lsp
 vim.api.nvim_create_autocmd('LspAttach', {
 	group = vim.api.nvim_create_augroup('my.lsp', {}),
@@ -66,6 +62,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 vim.lsp.enable({
 	"lua_ls",
 	"pyright",
+	"tinymist",
 })
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
