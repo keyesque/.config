@@ -46,6 +46,7 @@ vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
 -- typst 
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
+
 -- lsp
 vim.api.nvim_create_autocmd('LspAttach', {
 	group = vim.api.nvim_create_augroup('my.lsp', {}),
