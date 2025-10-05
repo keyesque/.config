@@ -35,6 +35,7 @@ require "oil".setup()
 require "mason".setup()
 require "nvim-treesitter".setup()
 
+-- keymaps
 vim.keymap.set('n', '<leader><space>', ":Telescope find_files<CR>")
 vim.keymap.set('n', '<leader>h', ":Pick help<CR>")
 vim.keymap.set('n', '<leader>e', ":Oil<CR>")
