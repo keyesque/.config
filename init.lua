@@ -28,6 +28,7 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/chomosuke/typst-preview.nvim" },
+	{ src = "https://github.com/sainnhe/gruvbox-material" },
 })
 
 require "mini.pick".setup()
@@ -47,6 +48,20 @@ vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
 -- typst 
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
+-- c
+vim.api.nvim_create_user_command(
+    "CompileC",
+    function()
+        local file = vim.fn.expand("%")
+        local output = vim.fn.expand("%:r")
+        local cmd = "gcc " .. file .. " -o " .. output .. " && ./" .. output
+        vim.cmd("w")
+        vim.cmd("!" .. cmd)
+    end,
+    {}
+)
+
+vim.keymap.set('n', '<leader>o', ":CompileC<CR>")
 
 -- lsp
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -65,10 +80,11 @@ vim.lsp.enable({
 	"lua_ls",
 	"pyright",
 	"tinymist",
+	"clangd",
 })
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
 
 -- theme
-vim.cmd("colorscheme vague")
+vim.cmd("colorscheme gruvbox-material")
 vim.cmd(":hi statusline guibg=NONE")
