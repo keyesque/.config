@@ -48,6 +48,14 @@ vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
 -- typst 
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
+
+--auto pairs
+vim.keymap.set('i', '(', '()<Left>', { noremap = true })
+vim.keymap.set('i', '[', '[]<Left>', { noremap = true })
+vim.keymap.set('i', '{', '{}<Left>', { noremap = true })
+vim.keymap.set('i', '"', '""<Left>', { noremap = true })
+vim.keymap.set('i', "'", "''<Left>", { noremap = true })
+
 -- c
 vim.api.nvim_create_user_command(
     "CompileC",
