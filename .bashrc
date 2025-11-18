@@ -121,3 +121,4 @@ alias vim='nvim'
 . "$HOME/.cargo/env"
 PS1=" \w > "
 bind 'set completion-ignore-case on'
+tmux attach || tmux
