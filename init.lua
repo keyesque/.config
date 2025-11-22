@@ -56,7 +56,7 @@ vim.keymap.set('i', '{', '{}<Left>', { noremap = true })
 vim.keymap.set('i', '"', '""<Left>', { noremap = true })
 vim.keymap.set('i', "'", "''<Left>", { noremap = true })
 
--- c compile
+-- c compiler
 vim.api.nvim_create_user_command(
     "CompileC",
     function()
