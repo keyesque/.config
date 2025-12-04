@@ -72,7 +72,7 @@ vim.api.nvim_create_user_command(
 
 vim.keymap.set('n', '<leader>o', ":CompileC<CR>")
 
--- lsp
+-- lsp attach
 vim.api.nvim_create_autocmd('LspAttach', {
 	group = vim.api.nvim_create_augroup('my.lsp', {}),
 	callback = function(args)
