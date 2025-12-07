@@ -43,7 +43,7 @@ vim.keymap.set('n', '<leader>h', ":Pick help<CR>")
 vim.keymap.set('n', '<leader>e', ":Oil<CR>")
 vim.keymap.set('n', '<leader>c', ":e ~/.config/nvim/init.lua<CR>")
 
--- tabs
+-- tab
 vim.keymap.set('n', '<leader>t', ":tabnew<CR>")
 vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
