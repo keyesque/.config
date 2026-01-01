@@ -95,6 +95,6 @@ vim.lsp.enable({
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
 
--- themes
+-- theme
 vim.cmd("colorscheme gruvbox-material")
 vim.cmd(":hi statusline guibg=NONE")
