@@ -29,7 +29,8 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/chomosuke/typst-preview.nvim" },
-	{ src = "https://github.com/sainnhe/gruvbox-material" },
+	{ src = "https://github.com/AlexvZyl/nordic.nvim" },
+	{ src = "https://github.com/m4xshen/autoclose.nvim" },
 })
 
 require "mini.pick".setup()
@@ -50,21 +51,14 @@ vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 -- typst 
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
 
---auto pairs
-vim.keymap.set('i', '(', '()<Left>', { noremap = true })
-vim.keymap.set('i', '[', '[]<Left>', { noremap = true })
-vim.keymap.set('i', '{', '{}<Left>', { noremap = true })
-vim.keymap.set('i', '"', '""<Left>', { noremap = true })
-vim.keymap.set('i', "'", "''<Left>", { noremap = true })
-
 -- c compiler
 vim.api.nvim_create_user_command(
     "CompileC",
     function()
-        local file = vim.fn.expand("%")
-        local output = vim.fn.expand("%:r")
-        local cmd = "gcc " .. file .. " -o " .. output .. " && ./" .. output
-        vim.cmd("w")
+        local file = vim.fn.expand("%:p")
+        local output = vim.fn.expand("%:p:r")   
+        vim.cmd("write")                       
+        local cmd = string.format("gcc %s -o %s && %s", file, output, output)
         vim.cmd("!" .. cmd)
     end,
     {}
@@ -92,9 +86,16 @@ vim.lsp.enable({
 	"tinymist",
 	"clangd",
 })
+
+-- auto close
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
+require("autoclose").setup({
+   keys = {
+      [">"] = { escape = false, close = false, pair = "<>", disabled_filetypes = {} },
+   },
+})
 
--- theme
-vim.cmd("colorscheme gruvbox-material")
+-- themes
+vim.cmd("colorscheme nordic")
 vim.cmd(":hi statusline guibg=NONE")
