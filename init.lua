@@ -96,6 +96,6 @@ require("autoclose").setup({
    },
 })
 
--- themes
+-- theme
 vim.cmd("colorscheme nordic")
 vim.cmd(":hi statusline guibg=NONE")
