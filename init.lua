@@ -51,7 +51,7 @@ vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 -- typst 
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
 
--- c compile
+-- c compiler
 vim.api.nvim_create_user_command(
     "CompileC",
     function()
