@@ -79,7 +79,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	end,
 })
 
--- enabled lsp
+-- enable lsp
 vim.lsp.enable({
 	"lua_ls",
 	"pyright",
