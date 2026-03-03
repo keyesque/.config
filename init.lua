@@ -33,6 +33,8 @@ vim.pack.add({
 	{ src = "https://github.com/m4xshen/autoclose.nvim" },
 })
 
+
+-- setup
 require "mini.pick".setup()
 require "oil".setup()
 require "mason".setup()
