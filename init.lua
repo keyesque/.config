@@ -89,7 +89,7 @@ vim.lsp.enable({
 	"clangd",
 })
 
--- auto close brackets
+-- auto close bracket
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
 require("autoclose").setup({
