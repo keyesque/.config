@@ -50,7 +50,7 @@ vim.keymap.set('n', '<leader>c', ":e ~/.config/nvim/init.lua<CR>")
 vim.keymap.set('n', '<leader>t', ":tabnew<CR>")
 vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
--- typst stuffs
+-- typst stuff
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
 
 -- c compiler
