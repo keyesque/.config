@@ -87,6 +87,7 @@ vim.lsp.enable({
 	"pyright",
 	"tinymist",
 	"clangd",
+	"omnisharp"
 })
 
 -- auto close bracket
