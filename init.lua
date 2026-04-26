@@ -18,7 +18,7 @@ vim.keymap.set('n', '<leader>q', ':quit<CR>')
 vim.keymap.set({ 'n', 'v', 'x' }, '<leader>y', '"+y<CR>')
 vim.keymap.set({ 'n', 'v', 'x' }, '<leader>d', '"+d<CR>')
 
--- plugins
+-- plugin
 vim.pack.add({
 	{ src = "https://github.com/vague2k/vague.nvim" },
 	{ src = "https://github.com/stevearc/oil.nvim" },
@@ -33,8 +33,6 @@ vim.pack.add({
 	{ src = "https://github.com/m4xshen/autoclose.nvim" },
 })
 
-
--- setup
 require "mini.pick".setup()
 require "oil".setup()
 require "mason".setup()
@@ -46,11 +44,11 @@ vim.keymap.set('n', '<leader>h', ":Pick help<CR>")
 vim.keymap.set('n', '<leader>e', ":Oil<CR>")
 vim.keymap.set('n', '<leader>c', ":e ~/.config/nvim/init.lua<CR>")
 
--- tabs
+-- tab
 vim.keymap.set('n', '<leader>t', ":tabnew<CR>")
 vim.keymap.set('n', '<leader>x', ":tabclose<CR>")
 
--- typst stuff
+-- typst 
 vim.keymap.set('n', '<leader>p', ":TypstPreview<CR>")
 
 -- c compiler
@@ -81,7 +79,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	end,
 })
 
--- lsp
+-- enabled lsp
 vim.lsp.enable({
 	"lua_ls",
 	"pyright",
@@ -90,7 +88,7 @@ vim.lsp.enable({
 	"omnisharp"
 })
 
--- auto close bracket
+-- auto close
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
 require("autoclose").setup({
@@ -99,6 +97,14 @@ require("autoclose").setup({
    },
 })
 
--- theme
+-- lsp comfort thingy
+vim.keymap.set("n", "<leader>k", function()
+  vim.diagnostic.open_float(nil, {
+    focus = false,
+    border = "rounded",
+  })
+end)
+
+-- themes
 vim.cmd("colorscheme nordic")
 vim.cmd(":hi statusline guibg=NONE")
